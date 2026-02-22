@@ -1,16 +1,36 @@
-# This is a sample Python script.
+#import libs
+import geopandas as gpd
+import matplotlib.pyplot as plt
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+#baixar dados
+#BAIXEI MANUAL E DEIXEI NA PASTA DADOS
 
+#LER ARQUIVOS
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+data = gpd.read_file('dados/SP_Municipios_2024.shp')
 
+# Ver as primeiras linhas
+print(data.head(50))
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+# Ver as colunas
+print(data.columns)
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+# Ver informações gerais (tipo, memória, geometria)
+print(data.info())
+
+# Visualização básica
+data.plot()
+plt.show()
+
+#visualizando com outro design
+data.plot(figsize=(16,14), facecolor='white', edgecolor='black')
+plt.show()
+
+#filtro e salvar dados
+gdf_Rp=data[data['NM_MUN'] == 'Ribeirão Preto']
+gdf_Rp.plot()
+plt.show()
+
+#Salvar apenas o mapa de Ribeirão
+
+gdf_Rp.to_file("dados/RP.json", driver="GeoJSON")
